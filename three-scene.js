@@ -1,21 +1,24 @@
 /* =====================================================================
-   three-scene.js — hero "mesh-grid pulse" (three.js from local vendor, ES module)
+   three-scene.js — hero "soft rising bubbles" (three.js from local vendor, ES module)
 
-   A slow-rotating low-poly wireframe sphere — like a precision 3D scan —
-   with a soft pulsing glow in mint-teal on a near-black field. Calm,
-   clinical, precise. A new playbook recipe alongside silk-flow, ink-dust,
-   particle wave and light-dust.
+   Soft, blurred mint-teal circles drifting slowly upward and swaying,
+   like bubbles rising through still water — clean, calm, fresh. Replaces
+   an earlier wireframe "mesh-grid" recipe that read as too technical for
+   a dental office; this one keeps the same near-black field but trades
+   sharp geometric lines for soft round glow, a clinical-but-warm feel.
 
-   The sphere's rotation, pulse and glow are a pure function of the rAF
-   timestamp (no accumulated state), so stepped/virtual-clock capture
-   renders it deterministically. Cursor parallax (camera easing) is the
-   one exception, as in every other recipe — it responds to live pointer
-   position, not time, and is harmless to promo capture since the cursor
-   sits at rest when nothing is driving it.
+   Every bubble's position and sway are a pure function of the rAF
+   timestamp plus that bubble's own fixed per-particle constants
+   (picked once at init, never accumulated frame to frame), so
+   stepped/virtual-clock capture renders it deterministically. Cursor
+   parallax (camera easing) is the one exception, as in every other
+   recipe — it responds to live pointer position, not time, and is
+   harmless to promo capture since the cursor sits at rest when nothing
+   is driving it.
 
    Guardrails:
    - skips entirely on prefers-reduced-motion (CSS gradient stays)
-   - fewer facets on small screens
+   - fewer bubbles on small screens
    - pauses rendering when the hero is off-screen or the tab is hidden
    - DPR clamped to 2; local-vendor import wrapped in try/catch so a
      failure leaves the gradient fallback — nothing breaks
@@ -28,6 +31,24 @@ if (canvas && !reduced) {
   init().catch(() => { /* local module or WebGL unavailable — gradient fallback stays */ });
 }
 
+// A soft radial-gradient dot, drawn once to a canvas and used as every
+// bubble's sprite — no external image asset, nothing to self-host.
+function bubbleTexture(THREE) {
+  const size = 128;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.55)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 async function init() {
   const THREE = await import("./vendor/three.module.js");
 
@@ -36,55 +57,49 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0a0d0c, 9, 24);
+  scene.fog = new THREE.Fog(0x0a0d0c, 10, 26);
 
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 60);
   camera.position.set(0, 0, 11.5);
   camera.lookAt(0, 0, 0);
 
-  // --- Mesh grid: low-poly icosphere drawn as wireframe edges, plus a ---
-  // --- faint filled "glow" shell just inside it for depth -------------
+  // --- Bubbles: a point cloud, each with fixed-at-init constants that ---
+  // --- its position is recomputed from on every frame --------------------
   const small = window.innerWidth < 768;
-  const DETAIL = small ? 1 : 2; // facet density — lower on small screens
-  const RADIUS = 5.6;
+  const COUNT = small ? 34 : 64;
+  const RANGE_H = 13; // vertical travel range before a bubble wraps back to the bottom
+  const SPREAD_X = 9.5, SPREAD_Z = 5;
 
-  const group = new THREE.Group();
-  scene.add(group);
+  const seed = []; // per-bubble fixed constants
+  for (let i = 0; i < COUNT; i++) {
+    seed.push({
+      baseX: (Math.random() - 0.5) * SPREAD_X,
+      baseZ: (Math.random() - 0.5) * SPREAD_Z - 1, // depth varies per bubble — sizeAttenuation
+      phaseY: Math.random(),                        // does the rest of the size variation for free
+      speed: 0.016 + Math.random() * 0.016,          // cycles per second (varies per bubble)
+      swayAmp: 0.35 + Math.random() * 0.55,
+      swayFreq: 0.15 + Math.random() * 0.25,
+      phaseSway: Math.random() * Math.PI * 2,
+    });
+  }
 
-  const coreGeo = new THREE.IcosahedronGeometry(RADIUS, DETAIL);
-  const edgesGeo = new THREE.EdgesGeometry(coreGeo, 1);
-  const lineMat = new THREE.LineBasicMaterial({
+  const positions = new Float32Array(COUNT * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+  const sprite = bubbleTexture(THREE);
+  const material = new THREE.PointsMaterial({
+    map: sprite,
     color: 0x5fe1c9,
+    size: 0.85,
     transparent: true,
     opacity: 0.5,
-    blending: THREE.AdditiveBlending,
     depthWrite: false,
-  });
-  const wireframe = new THREE.LineSegments(edgesGeo, lineMat);
-  group.add(wireframe);
-
-  const glowMat = new THREE.MeshBasicMaterial({
-    color: 0x5fe1c9,
-    transparent: true,
-    opacity: 0.05,
     blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.BackSide,
+    sizeAttenuation: true,
   });
-  const glow = new THREE.Mesh(new THREE.IcosahedronGeometry(RADIUS * 0.985, DETAIL), glowMat);
-  group.add(glow);
-
-  // A second, larger faint shell reads as an ambient halo around the mesh
-  const haloMat = new THREE.MeshBasicMaterial({
-    color: 0x5fe1c9,
-    transparent: true,
-    opacity: 0.035,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.BackSide,
-  });
-  const halo = new THREE.Mesh(new THREE.IcosahedronGeometry(RADIUS * 1.22, 1), haloMat);
-  group.add(halo);
+  const points = new THREE.Points(geo, material);
+  scene.add(points);
 
   // --- Cursor parallax (lerped so it feels weighty, not twitchy) ---
   let targetX = 0, targetY = 0;
@@ -107,26 +122,23 @@ async function init() {
   let heroVisible = true;
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(hero);
 
-  // pulse(t) — pure function of time, no accumulated state
-  const pulse = (t) => Math.sin(t * 0.6) * 0.5 + 0.5; // 0..1 breathing cycle
-
   function frame(t) {
     requestAnimationFrame(frame);
     if (!heroVisible || document.hidden || (window.PSMotion && window.PSMotion.paused())) return;
     const time = t * 0.001;
-    const p = pulse(time);
 
-    // Rotation is set directly from time — not accumulated per frame
-    group.rotation.y = time * 0.12;
-    group.rotation.x = Math.sin(time * 0.05) * 0.18;
-    group.rotation.z = Math.sin(time * 0.08) * 0.05;
+    for (let i = 0; i < COUNT; i++) {
+      const s = seed[i];
+      // Rise cycle: wraps smoothly from bottom to top, a pure function of time
+      const cycle = (s.phaseY + time * s.speed) % 1;
+      positions[i * 3] = s.baseX + Math.sin(time * s.swayFreq + s.phaseSway) * s.swayAmp;
+      positions[i * 3 + 1] = -RANGE_H / 2 + cycle * RANGE_H;
+      positions[i * 3 + 2] = s.baseZ;
+    }
+    geo.attributes.position.needsUpdate = true;
 
-    // Gentle breathing scale + glow intensity, both pure functions of time
-    const scale = 1 + p * 0.035;
-    group.scale.setScalar(scale);
-    lineMat.opacity = 0.38 + p * 0.3;
-    glowMat.opacity = 0.035 + p * 0.09;
-    haloMat.opacity = 0.02 + p * 0.045;
+    // A slow, shared breathing opacity — pure function of time
+    material.opacity = 0.42 + Math.sin(time * 0.14) * 0.08;
 
     camera.position.x += (targetX - camera.position.x) * 0.04;
     camera.position.y += (-targetY - camera.position.y) * 0.04;
