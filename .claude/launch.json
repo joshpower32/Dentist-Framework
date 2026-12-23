@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dentist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5730"],
+      "port": 5730
+    }
+  ]
+}

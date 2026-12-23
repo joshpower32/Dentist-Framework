@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMEN Dental Studio | Hamilton, ON</title>
+    <meta name="description" content="Modern general and cosmetic dentistry on Ottawa Street North. Checkups, whitening, Invisalign, and same-day emergency care — priced honestly, before you book.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://images.pexels.com">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "LUMEN Dental Studio",
+      "priceRange": "$$",
+      "telephone": "+1-905-555-0149",
+      "email": "hello@lumendentalstudio.example",
+      "address": { "@type": "PostalAddress", "streetAddress": "182 Ottawa St N", "addressLocality": "Hamilton", "addressRegion": "ON", "postalCode": "L8H 3Z5", "addressCountry": "CA" }
+    }
+    </script>
+    <link rel="stylesheet" href="consent.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- ===== Header / Nav ===== -->
+    <header class="site-header" id="top">
+        <div class="wrap nav">
+            <a href="#top" class="brand">
+                <svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100" width="18" height="18"><path d="M50 4 L59 41 L96 50 L59 59 L50 96 L41 59 L4 50 L41 41 Z" fill="currentColor"/></svg>
+                <span class="brand-name">LUMEN</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks" aria-label="Primary">
+                <a href="#finder">Find Your Care</a>
+                <a href="#services">Services</a>
+                <a href="#team">Team</a>
+                <a href="#visit">Visit</a>
+                <a href="#appointment" class="nav-cta">Book Appointment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+    <!-- ===== Hero (three.js mesh-grid pulse behind) ===== -->
+    <section class="hero" id="hero">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-fade" aria-hidden="true"></div>
+        <button type="button" class="ps-motion-btn ps-motion-hero" data-motion-toggle><span data-motion-icon aria-hidden="true">&#10074;&#10074;</span><span data-motion-label>Pause motion</span></button>
+        <div class="wrap hero-inner">
+            <p class="eyebrow" data-fx>Ottawa Street North · Hamilton · New Patients Welcome</p>
+            <h1 class="display" data-fx data-fx-delay="80">Dental Care<br><span class="mint">Built Around Clarity.</span></h1>
+            <p class="lede" data-fx data-fx-delay="160">General and cosmetic dentistry with honest pricing up front — checkups, whitening, Invisalign, and same-day care when something won't wait.</p>
+            <div class="hero-actions" data-fx data-fx-delay="240">
+                <a class="btn btn-primary" href="#appointment" data-magnetic>Book an Appointment</a>
+                <a class="btn btn-ghost" href="#finder" data-magnetic>Find Your Care</a>
+            </div>
+        </div>
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Whitening</span><span>·</span><span>Invisalign</span><span>·</span><span>Checkups</span><span>·</span><span>Emergency Care</span><span>·</span><span>Cosmetic Bonding</span><span>·</span><span>Kids' Dentistry</span><span>·</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Stats band ===== -->
+    <section class="stats-band">
+        <div class="wrap stats-row">
+            <div class="stat" data-fx><strong><span data-count-to="15000">0</span>+</strong><span>Patients treated</span></div>
+            <div class="stat" data-fx data-fx-delay="80"><strong><span data-count-to="11">0</span></strong><span>Years in Hamilton</span></div>
+            <div class="stat" data-fx data-fx-delay="160"><strong><span data-count-to="350">0</span>+</strong><span>Five-star reviews</span></div>
+            <div class="stat" data-fx data-fx-delay="240"><strong><span data-count-to="97">0</span>%</strong><span>Would recommend us</span></div>
+        </div>
+    </section>
+
+    <!-- ===== Find Your Care (signature feature) ===== -->
+    <section id="finder" class="section cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">Start Here</p>
+                <h2 class="display-sm">What Brings You In?</h2>
+                <p class="section-sub">Tell us why you're visiting — we'll show you what it involves and what it costs.</p>
+            </div>
+            <div class="finder-chips" id="finderChips" aria-label="Reasons for your visit" data-fx></div>
+            <p class="finder-note" id="finderNote" data-fx></p>
+            <div class="finder-results" id="finderResults" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" class="section section-dark cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">The Services</p>
+                <h2 class="display-sm">Care, Priced Honestly</h2>
+                <p class="section-sub">Starting prices and real time estimates. Your exact plan is confirmed at your visit.</p>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== Team ===== -->
+    <section id="team" class="section cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">The Team</p>
+                <h2 class="display-sm">Clinical First, Comfortable Always</h2>
+            </div>
+            <div class="team-grid" id="teamGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== Office strip ===== -->
+    <section class="office-strip cv-auto" aria-label="Inside the studio">
+        <div class="office-img" id="officeImg" data-parallax></div>
+        <div class="wrap office-copy">
+            <p class="eyebrow" data-fx>The Studio</p>
+            <h2 class="display-sm" data-fx data-fx-delay="80">Precision, Without the Clinical Chill</h2>
+            <p data-fx data-fx-delay="160">Modern equipment, a sterilization process we're happy to explain, and a space built so the appointment itself isn't the part you dread.</p>
+        </div>
+    </section>
+
+    <!-- ===== Reviews ===== -->
+    <section class="section cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">Patients</p>
+                <h2 class="display-sm">Said By Them, Not Us</h2>
+            </div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== Appointment form ===== -->
+    <section id="appointment" class="section section-tint cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">Book A Visit</p>
+                <h2 class="display-sm">Request Your Appointment</h2>
+                <p class="section-sub">Tell us a bit about what you need — we'll confirm a time within one business day.</p>
+            </div>
+            <form id="appointmentForm" class="appointment-form" data-fx data-consent-purpose="arrange your appointment and contact you about it" data-consent-marketing>
+                <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Reason for Visit</label>
+                        <select id="service" name="service"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferred_time">Preferred Day / Time</label>
+                        <input type="text" id="preferred_time" name="preferred_time" placeholder="e.g. Tuesday mornings, or any weekday after 3pm">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patient_status">New or Existing Patient</label>
+                        <select id="patient_status" name="patient_status">
+                            <option value="New patient">New patient</option>
+                            <option value="Existing patient">Existing patient</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="insurance">Do You Have Dental Insurance?</label>
+                        <select id="insurance" name="insurance">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="Not sure">Not sure</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Anything We Should Know? <span class="optional">(optional)</span></label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Questions, concerns, what prompted the visit… Please don't include detailed medical history here — we'll collect that securely at your appointment."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-magnetic>Request My Appointment</button>
+                <p id="appointmentNote" class="form-note">We'll confirm your time within one business day — nothing is booked until we reply.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Visit / Hours / Map ===== -->
+    <section id="visit" class="section section-dark cv-auto">
+        <div class="wrap">
+            <div class="section-head" data-fx>
+                <p class="eyebrow">Visit</p>
+                <h2 class="display-sm">On Ottawa, North of Barton</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card" data-fx>
+                    <h3>Hours</h3>
+                    <ul id="hoursList"></ul>
+                </div>
+                <div class="contact-card" data-fx data-fx-delay="80">
+                    <h3>Location</h3>
+                    <p>
+                        182 Ottawa St N<br>
+                        Hamilton, ON<br>
+                        L8H 3Z5
+                    </p>
+                </div>
+                <div class="contact-card" data-fx data-fx-delay="160">
+                    <h3>Contact</h3>
+                    <p>
+                        <strong>Phone:</strong> (905) 555-0149<br>
+                        <strong>Email:</strong> hello@lumendentalstudio.example<br>
+                        <strong>Instagram:</strong> @lumen.dental
+                    </p>
+                </div>
+            </div>
+            <div class="map-embed" data-fx>
+                <div class="ps-map"><div class="cc-embed" data-consent="functional" data-embed-src="https://www.google.com/maps?q=182+Ottawa+St+N,+Hamilton,+ON&output=embed" data-embed-name="the map" data-embed-title="Map to LUMEN Dental Studio, 182 Ottawa St N, Hamilton" data-fallback-href="https://www.google.com/maps/search/?api=1&amp;query=182+Ottawa+St+N,+Hamilton,+ON" data-fallback-text="Open in Google Maps"></div></div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-content">
+                <p>&copy; 2026 LUMEN Dental Studio. All rights reserved.</p>
+                <p class="footer-credits">
+                    Website by <strong>PowerStudio</strong> •
+                    Photos via <a href="https://pexels.com" target="_blank" rel="noopener">Pexels</a> •
+                    Forms via <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a>
+                </p>
+            </div>
+        </div>
+
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="booking-policy.html">Appointments</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
+    </footer>
+
+    <!-- ===== Toast ===== -->
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+    <script src="fx.js"></script>
+    <script type="module" src="three-scene.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="motion-toggle.js"></script>
+    <script src="dialog-a11y.js"></script>
+</body>
+</html>

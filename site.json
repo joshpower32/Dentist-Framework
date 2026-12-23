@@ -1,0 +1,96 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 22, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "LUMEN Dental Studio",
+    "address": [
+      "182 Ottawa St N",
+      "Hamilton, ON"
+    ],
+    "city": "Hamilton",
+    "province": "Ontario",
+    "phone": "(905) 555-0149",
+    "email": "hello@lumendentalstudio.example"
+  },
+  "hosting": {
+    "name": "GitHub Pages",
+    "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+  },
+  "third_parties": [
+    {
+      "name": "GitHub Pages",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    },
+    {
+      "name": "Google Maps",
+      "purpose": "Shows our location on an embedded map, only if you allow functional content.",
+      "policy": "https://policies.google.com/privacy"
+    }
+  ],
+  "forms": [
+    {
+      "name": "Appointment request form",
+      "fields": "your name, phone, email, the reason for your visit or service you're interested in, your preferred day and time, whether you're a new or existing patient, whether you have dental insurance, and any notes. Please don't include detailed medical history here — we collect that securely at your appointment, not through this form",
+      "marketing": true
+    }
+  ],
+  "embeds": [
+    {
+      "provider": "Google Maps",
+      "purpose": "Shows an interactive map of our location.",
+      "policy": "https://policies.google.com/technologies/cookies"
+    }
+  ],
+  "booking": {
+    "enabled": true,
+    "title": "Appointment & Cancellation Policy",
+    "short": "Appointments",
+    "notice_hours": 48,
+    "late_minutes": 10,
+    "no_show": "Because appointment times are reserved just for you, missed appointments or cancellations with less than 48 hours' notice may be charged a fee, which we'll always tell you about before you book.",
+    "payment_note": "We bill most insurance plans directly where possible; any remaining balance, or payment in full if you're not insured, is due at the time of your visit.",
+    "satisfaction": "If you have any concerns after a treatment, contact us right away so we can take a look and make it right.",
+    "kids": "Children are always welcome at LUMEN — young kids should be accompanied by a parent or guardian for their visit."
+  },
+  "refunds": {
+    "enabled": false
+  },
+  "motion_toggle": true,
+  "theme": {
+    "bg": "#0a0d0c",
+    "surface": "#101413",
+    "ink": "#eef4f2",
+    "muted": "#9baba6",
+    "line": "#1f2927",
+    "brand": "#5fe1c9",
+    "on_brand": "#0a0d0c",
+    "link": "#5fe1c9",
+    "focus": "#5fe1c9",
+    "font_head": "\"Fraunces\", Georgia, \"Times New Roman\", serif",
+    "font_body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "form_accent": "#5fe1c9",
+    "form_error": "#ffa799",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "appointmentForm": {
+        "purpose": "arrange your appointment and contact you about it",
+        "marketing": true
+      }
+    }
+  }
+}
